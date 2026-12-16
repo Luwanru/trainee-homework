@@ -6,7 +6,7 @@
 
 一个 Python 脚本：读一个 JSON 通讯录文件，按部门统计人数后打印出来。
 
-- 脚本和你用来测试的 JSON 文件都放在 这： [mingdan.json](..\..\..\..\Users\租赁设备\WorkBuddy\2026-12-16-09-38-35\mingdan.json)  [统计名单.py](..\..\..\..\Users\租赁设备\WorkBuddy\2026-12-16-09-38-35\统计名单.py) 
+- 脚本和你用来测试的 JSON 文件都放在 这： [mingdan.json](mingdan.json)  [统计名单.py](统计名单.py) 
 
 （在这 里写你 做了什么、怎么运行、遇到了什么问题）
 
@@ -20,7 +20,7 @@
 
 第三步，它存文件：开头加 import json，末尾用 open("mingdan.json","w") 加 json.dump 把 people 写进去；跑完用 ls -l mingdan.json 和 cat mingdan.json 看，
 
-![image-20261216133756607](https://zonemu-test.oss-cn-beijing.aliyuncs.com/img/image-20261216133756607.png<img src="https://zonemu-test.oss-cn-beijing.aliyuncs.com/img/image-20261216133756607.png" style="zoom:33%;" />
+<img src="https://zonemu-test.oss-cn-beijing.aliyuncs.com/img/image-20261216133756607.png" alt="image-20261216133756607" style="zoom:33%;" />
 
 最后，让它再打开并统计：用 json.load 把文件读回 data，打印「文件内容:」，然后 counts = {} 配合 for p in data、p["department"]、counts[dept] += 1，最后打印「按部门统计:」和各部门人数。
 
