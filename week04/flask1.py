@@ -14,12 +14,28 @@ def index():
 #把数据库连接进网页
 @app.route("/todos")
 def get_todos():
+    # 读取网址中的搜索关键词 q
+    keyword = request.args.get("q")
     conn = sqlite3.connect("juanjuan.db")
     #让每一行记录可以按列名读取
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
-    cursor.execute("SELECT * FROM juanjuan")
+    #cursor.execute("SELECT * FROM juanjuan")替换 找关键词
+    if keyword:
+        cursor.execute(
+            "SELECT * FROM juanjuan WHERE task LIKE ?",
+            (f"%{keyword}%",)
+        )
+    else:
+        cursor.execute("SELECT * FROM juanjuan")
+
     todos = cursor.fetchall()
+    #conn.close()：查询结束后关闭数据库连接；not todos：
+    # 查询结果是空列表，说明没找到；404：表示“没有找到对应内容”。
+    conn.close()
+    if not todos:
+        return jsonify({"error": "没有找到待办"}), 404
+
     #return jsonify(todos)
     return jsonify([dict(row) for row in todos])
 
