@@ -7,6 +7,23 @@ import sqlite3
 app = Flask(__name__)
 app.json.ensure_ascii = False
 
+
+def init_db():
+    conn = sqlite3.connect("juanjuan.db")
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS juanjuan (
+            id INTEGER PRIMARY KEY,
+            todo_time TEXT NOT NULL,
+            task TEXT NOT NULL,
+            mood TEXT NOT NULL
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+
+init_db()
+
 #创建一个网页
 @app.route("/")
 def index():
@@ -33,7 +50,7 @@ def get_todos():
     #conn.close()：查询结束后关闭数据库连接；not todos：
     # 查询结果是空列表，说明没找到；404：表示“没有找到对应内容”。
     conn.close()
-    if not todos:
+    if keyword and not todos:
         return jsonify({"error": "没有找到待办"}), 404
 
     #return jsonify(todos)
